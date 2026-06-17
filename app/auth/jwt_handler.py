@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 from jose import jwt
 
-SECRET_KEY = "nexara-is-an-ai-company"
+SECRET_KEY = "*******************"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRES = 30
 
