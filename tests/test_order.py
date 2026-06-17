@@ -24,7 +24,7 @@ def test_get_order ():
     }
 
     response = client.post("/orders/", json=order)
-    get_response = client.get("/orders/")
+    get_response = client.get("/orders/") 
 
     assert get_response.status_code in [200,401]
 
