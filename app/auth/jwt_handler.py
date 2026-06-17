@@ -1,7 +1,11 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, UTC
 from jose import jwt
+from app.setting import get_setting
 
-SECRET_KEY = "*******************"
+
+setting = get_setting()
+
+SECRET_KEY = setting.secret_key
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRES = 30
 
@@ -9,7 +13,7 @@ def encode_access_token(data : dict):
 
     to_encode = data.copy()
 
-    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRES)
+    expire = datetime.now(UTC) + timedelta(minutes=ACCESS_TOKEN_EXPIRES)
 
     to_encode.update({"exp" : expire})
 
